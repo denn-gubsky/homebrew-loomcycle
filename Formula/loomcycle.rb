@@ -5,21 +5,21 @@
 class Loomcycle < Formula
   desc "Agentic runtime — one Go binary owning the LLM tool-use loop"
   homepage "https://github.com/denn-gubsky/loomcycle"
-  version "1.176.0"
+  version "1.177.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.176.0/loomcycle-darwin-amd64.tar.gz"
-      sha256 "dad4a746b12e4430e28ea5121da06777b0df99e287ac62072b88b800e63ecf6d"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.177.0/loomcycle-darwin-amd64.tar.gz"
+      sha256 "1845440545ac2a3047d608e7b957abe7931ce1b4ed0472b6d7e6df37e398ebbe"
 
       define_method(:install) do
         bin.install "loomcycle"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.176.0/loomcycle-darwin-arm64.tar.gz"
-      sha256 "4e60ddc08a8bee5ceba92fad874c669fc21f38d614a22ae4e35ecf2113d6d3a7"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.177.0/loomcycle-darwin-arm64.tar.gz"
+      sha256 "abd6fc8c566a61330c6f91e2cfaafbca1200c35da7e7d047bc526b89455fc469"
 
       define_method(:install) do
         bin.install "loomcycle"
@@ -29,15 +29,15 @@ class Loomcycle < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.176.0/loomcycle-linux-amd64.tar.gz"
-      sha256 "4363df785b33f6105cdb3ff61d1a0e99850361aa3c8b0cf8a8165c4319001816"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.177.0/loomcycle-linux-amd64.tar.gz"
+      sha256 "b74eeaba5ffb70d510caaf8a006396a71bdaa68b723bd29faae8a8b09d8992ab"
       define_method(:install) do
         bin.install "loomcycle"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.176.0/loomcycle-linux-arm64.tar.gz"
-      sha256 "b1cc62f5096d3647396cf865d9e95bb3a3d8a2343f634d57a39285914407de32"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.177.0/loomcycle-linux-arm64.tar.gz"
+      sha256 "290f0f7096ccdd9980c0eec7e504ba64eeee075ba3fd85075dc370ebf720cdf4"
       define_method(:install) do
         bin.install "loomcycle"
       end
