@@ -5,21 +5,21 @@
 class Loomcycle < Formula
   desc "Agentic runtime — one Go binary owning the LLM tool-use loop"
   homepage "https://github.com/denn-gubsky/loomcycle"
-  version "1.181.0"
+  version "1.182.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.181.0/loomcycle-darwin-amd64.tar.gz"
-      sha256 "3519e66fa48f0c5fd61e6195881b085b9e0c9947da131dca86ed83a1af85528c"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.182.0/loomcycle-darwin-amd64.tar.gz"
+      sha256 "fe9e1a467265a60b0e49b9dccb882edb7ed18c4ab5060573d8296faf59b3578e"
 
       define_method(:install) do
         bin.install "loomcycle"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.181.0/loomcycle-darwin-arm64.tar.gz"
-      sha256 "9fec21f71c795dc3b8e2f0f35fb1579569e40c27de31ce9c33fb11ad083a1f7e"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.182.0/loomcycle-darwin-arm64.tar.gz"
+      sha256 "180a592d0db154697edc7e4103771896f3ba1484faecb6736dee09bcdd11ea9c"
 
       define_method(:install) do
         bin.install "loomcycle"
@@ -29,15 +29,15 @@ class Loomcycle < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.181.0/loomcycle-linux-amd64.tar.gz"
-      sha256 "5bb1a9952a75b66c86ea457c983bbacabe2aa5ad42e31984947816c66d7deb9d"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.182.0/loomcycle-linux-amd64.tar.gz"
+      sha256 "0b18bbee581e815de147104845a55006b5b648b29f3d6e7e16bb4d1ef7e55a06"
       define_method(:install) do
         bin.install "loomcycle"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.181.0/loomcycle-linux-arm64.tar.gz"
-      sha256 "f199a73ce1b617609bbb0f967361261e9d8f768b32eefd0e78225546e6136df2"
+      url "https://github.com/denn-gubsky/loomcycle/releases/download/v1.182.0/loomcycle-linux-arm64.tar.gz"
+      sha256 "3cf4c940a8c826fccc2f0b10ae7d530584bfeb30eac8bbc941f400c722e4339e"
       define_method(:install) do
         bin.install "loomcycle"
       end
@@ -48,8 +48,9 @@ class Loomcycle < Formula
     <<~EOS
       Quick start (v0.11.1+):
 
-        loomcycle init       # bootstrap ~/.config/loomcycle/loomcycle.yaml
-        # set $LOOMCYCLE_AUTH_TOKEN and at least one provider key
+        loomcycle init       # bootstrap ~/.config/loomcycle/loomcycle.yaml and
+                             # mint a token into auth.env (0600)
+        # set at least one provider key
         # (ANTHROPIC_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY), or
         # run Ollama locally
         loomcycle doctor     # verify your setup
